@@ -1,6 +1,6 @@
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class App {
 
@@ -12,11 +12,11 @@ public class App {
         // create a list of top 5 things
         // --- TO DO: Change to your own list ---
         String[] top5 = {
-            "1. Coding",
-            "2. Music",
-            "3. Movies",
-            "4. Sports",
-            "5. Travel"
+            "1. Silksong",
+            "2. Sekiro",
+            "3. Grounded",
+            "4. Ori",
+            "5. Raft"
         };
 
          // A JFrame is a window where we can design our UI
@@ -43,6 +43,8 @@ public class App {
         frame.add(outputLabel);
         frame.add(nextButton);
 
+        
+
         // add event listener for button click
         nextButton.addActionListener(new ActionListener() {
         public void actionPerformed(ActionEvent e) {
@@ -52,6 +54,12 @@ public class App {
 
         // --- TO DO: add event listener for back button ---
         // --- TO DO: create a getPreviousIndex function, see below ---
+        backButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                currentIndex = getPreviousIndex(currentIndex, top5.length);
+                outputLabel
+            }
+        })
 
 
         // make the frame visible
@@ -80,6 +88,15 @@ public class App {
      * @param listLength
      * @return previous index
      */
+        public static int getPreviousIndex(int currentIndex, int listLength){
+            if (currentIndex == 0) {
+                return listLength - 1;
+            }
+            else {
+                return currentIndex - 1;
+            }
+            }
+        }
     
 }
 
