@@ -26,15 +26,21 @@ public class App {
 
         // create a Button and a Label
         JButton nextButton = new JButton("Next");
+
+        JButton backButton = new JButton("Back");
+        
         JLabel outputLabel = new JLabel();
+
         // --- TO DO: create a back button, format, and add it to the frame ---
 
         // place and size for components
         // setBounds(x position, y position, width, height)
-        nextButton.setBounds(100, 200, 100, 50);
+        nextButton.setBounds(150, 200, 100, 50);
         outputLabel.setBounds(100,100,200,50);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 32));
         outputLabel.setForeground(Color.BLUE);
+
+        backButton.setBounds(50, 200, 100, 50);
 
         // the output label will display the first item in the list initially
         outputLabel.setText( top5[currentIndex] );
@@ -42,6 +48,9 @@ public class App {
         // add components to JFrame f
         frame.add(outputLabel);
         frame.add(nextButton);
+
+
+        frame.add(backButton);
 
         
 
@@ -57,9 +66,9 @@ public class App {
         backButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 currentIndex = getPreviousIndex(currentIndex, top5.length);
-                outputLabel
+                outputLabel.setText(top5[currentIndex]);
             }
-        })
+        });
 
 
         // make the frame visible
@@ -97,6 +106,4 @@ public class App {
             }
             }
         }
-    
-}
 
