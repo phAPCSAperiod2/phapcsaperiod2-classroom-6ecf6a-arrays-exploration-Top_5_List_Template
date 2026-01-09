@@ -1,6 +1,6 @@
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class App {
 
@@ -12,15 +12,15 @@ public class App {
         // create a list of top 5 things
         // --- TO DO: Change to your own list ---
         String[] top5 = {
-            "1. Coding",
-            "2. Music",
-            "3. Movies",
-            "4. Sports",
-            "5. Travel"
+            "1. Minecraft",
+            "2. Clash Royale",
+            "3. CFB 26",
+            "4. GOW: Ragnarok",
+            "5. Colonist.io"
         };
 
          // A JFrame is a window where we can design our UI
-        JFrame frame = new JFrame("My Top 5 List");
+        JFrame frame = new JFrame("My Top 5 List of games");
         frame.setSize(500, 500);
         frame.setLayout(null);
 
@@ -28,7 +28,9 @@ public class App {
         JButton nextButton = new JButton("Next");
         JLabel outputLabel = new JLabel();
         // --- TO DO: create a back button, format, and add it to the frame ---
-
+        JButton backButton = new JButton("Back");
+        JLabel outputLabel1 = new JLabel();
+        backButton.setBounds(200, 200, 100, 50);
         // place and size for components
         // setBounds(x position, y position, width, height)
         nextButton.setBounds(100, 200, 100, 50);
@@ -38,8 +40,10 @@ public class App {
 
         // the output label will display the first item in the list initially
         outputLabel.setText( top5[currentIndex] );
+        
 
         // add components to JFrame f
+        frame.add(backButton);
         frame.add(outputLabel);
         frame.add(nextButton);
 
@@ -52,6 +56,11 @@ public class App {
 
         // --- TO DO: add event listener for back button ---
         // --- TO DO: create a getPreviousIndex function, see below ---
+        backButton.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            currentIndex = getPreviousIndex(currentIndex, top5.length);
+            outputLabel.setText(top5[currentIndex]);
+        }    });
 
 
         // make the frame visible
@@ -74,6 +83,14 @@ public class App {
         }
 
     // --- TO DO: create a getPreviousIndex function ---
+        public static int getPreviousIndex(int currentIndex, int listLength) {
+            if (currentIndex == 0) {
+                return listLength; // wrap around to the start
+            }
+            else {
+                return currentIndex - 1; // move to the next index
+            }
+        }
     /**
      *  find the next index in the list
      * @param currentIndex
